@@ -1,0 +1,31 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Регистрация — InjectorPro{% endblock %}
+
+{% block content %}
+
+<div class="container">
+    <div class="form-wrapper">
+        <h2 class="form-title">Создать аккаунт</h2>
+        <p class="form-subtitle">Зарегистрируйтесь для покупок и записи на сервис</p>
+
+        <form method="POST">
+            {% csrf_token %}
+            {% for field in form %}
+            <div class="form-group">
+                <label class="form-label">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}<div class="form-help">{{ field.help_text }}</div>{% endif %}
+                {% if field.errors %}<ul class="errorlist">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+            </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:16px; font-size:1rem; margin-top:8px;">Зарегистрироваться</button>
+        </form>
+
+        <p style="text-align:center; margin-top:24px; color:#888; font-size:0.9rem;">
+            Уже есть аккаунт? <a href="{% url 'login' %}" style="color:var(--primary); text-decoration:none; font-weight:600;">Войти</a>
+        </p>
+    </div>
+</div>
+
+{% endblock %}

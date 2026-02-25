@@ -1,0 +1,91 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Услуги — InjectorPro{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div class="container">
+        <h1>🔧 Обслуживание форсунок</h1>
+        <p>Профессиональная диагностика, чистка и ремонт</p>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        {% if services %}
+        <div class="grid-3">
+            {% for service in services %}
+            <div class="card" style="padding:32px; border-radius:16px;">
+                <div class="service-icon">
+                    {% if service.image %}
+                        <img src="{{ service.image.url }}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:8px;">
+                    {% else %}
+                        🔧
+                    {% endif %}
+                </div>
+                <h3 class="card-title" style="font-size:1.2rem; margin-bottom:10px;">{{ service.name }}</h3>
+                <p class="card-text">{{ service.description }}</p>
+
+                <div style="display:flex; justify-content:space-between; margin-bottom:20px; padding:12px; background:rgba(255,255,255,0.03); border-radius:8px;">
+                    <div>
+                        <div style="color:#888; font-size:0.78rem;">Стоимость</div>
+                        <div style="color:var(--primary); font-weight:700; font-size:1.1rem;">{{ service.price }} сом</div>
+                    </div>
+                    <div style="text-align:right;">
+                        <div style="color:#888; font-size:0.78rem;">Длительность</div>
+                        <div style="color:#fff; font-weight:600;">⏱ {{ service.duration }} мин</div>
+                    </div>
+                </div>
+
+                <a href="{% url 'book_service' service.pk %}" class="btn btn-primary" style="width:100%; justify-content:center;">📅 Записаться</a>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <div class="icon">🔧</div>
+            <h3>Услуги скоро появятся</h3>
+            <p>Пока список услуг пуст. Позвоните нам для консультации.</p>
+        </div>
+        {% endif %}
+
+        <!-- INFO BLOCK -->
+        <div style="margin-top:60px; background: linear-gradient(135deg, #1a1a2e, #0f3460); border-radius:20px; padding:50px; display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center;">
+            <div>
+                <h2 style="font-size:1.8rem; font-weight:800; color:#fff; margin-bottom:16px;">Как это работает?</h2>
+                <div style="display:flex; flex-direction:column; gap:20px;">
+                    <div style="display:flex; gap:16px; align-items:flex-start;">
+                        <div style="width:36px; height:36px; background:var(--primary); border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; flex-shrink:0;">1</div>
+                        <div>
+                            <div style="color:#fff; font-weight:600;">Запишитесь онлайн</div>
+                            <div style="color:#888; font-size:0.88rem; margin-top:4px;">Выберите услугу и удобное время</div>
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:16px; align-items:flex-start;">
+                        <div style="width:36px; height:36px; background:var(--primary); border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; flex-shrink:0;">2</div>
+                        <div>
+                            <div style="color:#fff; font-weight:600;">Приедьте к нам</div>
+                            <div style="color:#888; font-size:0.88rem; margin-top:4px;">Специалист осмотрит ваш автомобиль</div>
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:16px; align-items:flex-start;">
+                        <div style="width:36px; height:36px; background:var(--primary); border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; flex-shrink:0;">3</div>
+                        <div>
+                            <div style="color:#fff; font-weight:600;">Получите результат</div>
+                            <div style="color:#888; font-size:0.88rem; margin-top:4px;">Быстро, качественно, с гарантией</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="background:rgba(255,255,255,0.04); border-radius:16px; padding:30px;">
+                <div style="font-size:2rem; margin-bottom:12px;">📞</div>
+                <h3 style="color:#fff; margin-bottom:8px;">Нужна консультация?</h3>
+                <p style="color:#888; font-size:0.9rem; margin-bottom:20px;">Позвоните нам и мы поможем выбрать подходящую услугу</p>
+                <a href="tel:+996700000000" class="btn btn-primary" style="display:inline-flex;">+996 700 000 000</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

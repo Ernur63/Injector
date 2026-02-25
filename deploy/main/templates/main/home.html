@@ -1,0 +1,146 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-badge">🏆 ПРОФЕССИОНАЛЬНЫЙ СЕРВИС</div>
+        <h1>Форсунки и <span>обслуживание</span><br>в Бишкеке</h1>
+        <p>Продажа новых и восстановленных форсунок. Профессиональная чистка, диагностика и ремонт. Онлайн запись без очередей.</p>
+        <div class="hero-btns">
+            <a href="{% url 'injectors' %}" class="btn btn-primary">🛒 Купить форсунку</a>
+            <a href="{% url 'services' %}" class="btn btn-outline">🔧 Записаться на сервис</a>
+        </div>
+    </div>
+    <div class="stats">
+        <div class="stat-item">
+            <div class="stat-num">500+</div>
+            <div class="stat-label">Форсунок в наличии</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">8 лет</div>
+            <div class="stat-label">Опыт работы</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">3000+</div>
+            <div class="stat-label">Довольных клиентов</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">100%</div>
+            <div class="stat-label">Гарантия качества</div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+{% if services %}
+<section class="section section-dark">
+    <div class="container">
+        <div class="section-header">
+            <h2>Наши услуги</h2>
+            <p>Профессиональное обслуживание форсунок всех марок</p>
+            <div class="line"></div>
+        </div>
+        <div class="grid-4">
+            {% for service in services %}
+            <div class="service-card">
+                <div class="service-icon">
+                    {% if service.image %}
+                        <img src="{{ service.image.url }}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:8px;">
+                    {% else %}
+                        🔧
+                    {% endif %}
+                </div>
+                <h3 class="card-title">{{ service.name }}</h3>
+                <p class="card-text">{{ service.description|truncatechars:90 }}</p>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <div style="color:var(--primary); font-weight:700; font-size:1.1rem;">{{ service.price }} сом</div>
+                    <span style="color:#666; font-size:0.82rem;">⏱ {{ service.duration }} мин</span>
+                </div>
+                <a href="{% url 'book_service' service.pk %}" class="btn btn-primary" style="width:100%; text-align:center; margin-top:16px; justify-content:center;">Записаться</a>
+            </div>
+            {% endfor %}
+        </div>
+        <div style="text-align:center; margin-top:36px;">
+            <a href="{% url 'services' %}" class="btn btn-outline">Все услуги →</a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- INJECTORS -->
+{% if injectors %}
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Форсунки в продаже</h2>
+            <p>Широкий выбор для любого автомобиля</p>
+            <div class="line"></div>
+        </div>
+        <div class="grid-3">
+            {% for inj in injectors %}
+            <div class="card">
+                <div class="card-img">
+                    {% if inj.image %}
+                        <img src="{{ inj.image.url }}" alt="{{ inj.name }}">
+                    {% else %}
+                        ⚙️
+                    {% endif %}
+                </div>
+                <div class="card-body">
+                    <span class="badge badge-{{ inj.condition }}">
+                        {{ inj.get_condition_display }}
+                    </span>
+                    <div class="card-title">{{ inj.name }}</div>
+                    <div style="color:#888; font-size:0.82rem; margin-bottom:8px;">{{ inj.brand }} {% if inj.part_number %}· {{ inj.part_number }}{% endif %}</div>
+                    <p class="card-text">{{ inj.description|truncatechars:80 }}</p>
+                    <div class="card-price">{{ inj.price }} <span>сом</span></div>
+                    <div style="display:flex; gap:10px;">
+                        <a href="{% url 'injector_detail' inj.pk %}" class="btn btn-outline" style="flex:1; justify-content:center; padding:10px;">Подробнее</a>
+                        <a href="{% url 'buy_injector' inj.pk %}" class="btn btn-primary" style="flex:1; justify-content:center; padding:10px;">Купить</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div style="text-align:center; margin-top:36px;">
+            <a href="{% url 'injectors' %}" class="btn btn-primary">Весь каталог →</a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- WHY US -->
+<section class="section section-dark">
+    <div class="container">
+        <div class="section-header">
+            <h2>Почему выбирают нас</h2>
+            <div class="line"></div>
+        </div>
+        <div class="grid-4">
+            <div class="service-card" style="text-align:center;">
+                <div style="font-size:2.5rem; margin-bottom:16px;">🔬</div>
+                <h3 class="card-title">Ультразвуковая чистка</h3>
+                <p class="card-text">Профессиональное оборудование для глубокой очистки форсунок</p>
+            </div>
+            <div class="service-card" style="text-align:center;">
+                <div style="font-size:2.5rem; margin-bottom:16px;">⚡</div>
+                <h3 class="card-title">Быстрый результат</h3>
+                <p class="card-text">Большинство работ выполняем в день обращения, без задержек</p>
+            </div>
+            <div class="service-card" style="text-align:center;">
+                <div style="font-size:2.5rem; margin-bottom:16px;">🛡️</div>
+                <h3 class="card-title">Гарантия 6 месяцев</h3>
+                <p class="card-text">На все виды работ и продаваемые форсунки даём гарантию</p>
+            </div>
+            <div class="service-card" style="text-align:center;">
+                <div style="font-size:2.5rem; margin-bottom:16px;">💬</div>
+                <h3 class="card-title">Онлайн запись</h3>
+                <p class="card-text">Записывайтесь на удобное время через сайт без звонков</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Оформить заказ — InjectorPro{% endblock %}
+
+{% block content %}
+
+<div style="max-width:900px; margin:60px auto; padding:0 2rem; display:grid; grid-template-columns:1fr 340px; gap:32px; align-items:start;">
+    
+    <div>
+        <div style="margin-bottom:32px;">
+            <a href="{% url 'injector_detail' injector.pk %}" style="color:#888; text-decoration:none; font-size:0.88rem;">← Назад к форсунке</a>
+        </div>
+        <h1 style="font-size:1.8rem; font-weight:800; color:#fff; margin-bottom:6px;">🛒 Оформление заказа</h1>
+        <p style="color:#888; margin-bottom:32px;">Заполните форму и мы свяжемся с вами</p>
+
+        <form method="POST" style="background:#1a1a2e; border:1px solid rgba(255,255,255,0.06); border-radius:16px; padding:32px;">
+            {% csrf_token %}
+            {% for field in form %}
+            <div class="form-group">
+                <label class="form-label">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}<ul class="errorlist">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+            </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; font-size:1rem; padding:16px;">✅ Подтвердить заказ</button>
+        </form>
+    </div>
+
+    <div style="position:sticky; top:90px;">
+        <div class="detail-sidebar">
+            <div style="font-size:3rem; text-align:center; margin-bottom:16px;">
+                {% if injector.image %}
+                    <img src="{{ injector.image.url }}" alt="" style="width:100%; height:140px; object-fit:cover; border-radius:10px;">
+                {% else %}
+                    ⚙️
+                {% endif %}
+            </div>
+            <h3 style="color:#fff; font-weight:700; margin-bottom:4px;">{{ injector.name }}</h3>
+            <p style="color:#888; font-size:0.85rem; margin-bottom:16px;">{{ injector.brand }}</p>
+            <div style="border-top:1px solid rgba(255,255,255,0.06); padding-top:16px;">
+                <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                    <span style="color:#888; font-size:0.88rem;">Цена за 1 шт</span>
+                    <span style="color:#fff; font-weight:600;">{{ injector.price }} сом</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                    <span style="color:#888; font-size:0.88rem;">Состояние</span>
+                    <span class="badge badge-{{ injector.condition }}">{{ injector.get_condition_display }}</span>
+                </div>
+            </div>
+            <div style="margin-top:16px; padding:12px; background:rgba(46,204,113,0.1); border-radius:8px; display:flex; gap:8px; align-items:center;">
+                <span>🛡️</span>
+                <span style="color:#2ecc71; font-size:0.82rem; font-weight:500;">Гарантия возврата 30 дней</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Запись на обслуживание — InjectorPro{% endblock %}
+
+{% block content %}
+
+<div style="max-width:900px; margin:60px auto; padding:0 2rem; display:grid; grid-template-columns:1fr 320px; gap:32px; align-items:start;">
+
+    <div>
+        <div style="margin-bottom:32px;">
+            <a href="{% url 'services' %}" style="color:#888; text-decoration:none; font-size:0.88rem;">← Назад к услугам</a>
+        </div>
+        <h1 style="font-size:1.8rem; font-weight:800; color:#fff; margin-bottom:6px;">📅 Запись на сервис</h1>
+        <p style="color:#888; margin-bottom:32px;">Выберите удобное время — мы вас ждём</p>
+
+        <form method="POST" style="background:#1a1a2e; border:1px solid rgba(255,255,255,0.06); border-radius:16px; padding:32px;">
+            {% csrf_token %}
+            {% for field in form %}
+            <div class="form-group">
+                <label class="form-label">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}<ul class="errorlist">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+            </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-success" style="width:100%; justify-content:center; font-size:1rem; padding:16px;">📅 Записаться</button>
+        </form>
+    </div>
+
+    <div style="position:sticky; top:90px;">
+        <div class="detail-sidebar">
+            <div class="service-icon" style="margin-bottom:16px;">🔧</div>
+            <h3 style="color:#fff; font-weight:700; margin-bottom:4px;">{{ service.name }}</h3>
+            <p style="color:#888; font-size:0.88rem; line-height:1.6; margin-bottom:16px;">{{ service.description|truncatechars:120 }}</p>
+            <div style="border-top:1px solid rgba(255,255,255,0.06); padding-top:16px;">
+                <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+                    <span style="color:#888; font-size:0.88rem;">Стоимость</span>
+                    <span style="color:var(--primary); font-weight:700; font-size:1.1rem;">{{ service.price }} сом</span>
+                </div>
+                <div style="display:flex; justify-content:space-between;">
+                    <span style="color:#888; font-size:0.88rem;">Длительность</span>
+                    <span style="color:#fff; font-weight:600;">{{ service.duration }} мин</span>
+                </div>
+            </div>
+            <div style="margin-top:20px; background:rgba(255,255,255,0.03); border-radius:10px; padding:14px;">
+                <p style="color:#666; font-size:0.82rem; line-height:1.6;">После записи мы подтвердим ваш визит по телефону</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

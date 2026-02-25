@@ -1,0 +1,63 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Мои заказы — InjectorPro{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div class="container">
+        <h1>🛒 Мои заказы</h1>
+        <p>История покупок форсунок</p>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        {% if orders %}
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>№ Заказа</th>
+                        <th>Форсунка</th>
+                        <th>Кол-во</th>
+                        <th>Сумма</th>
+                        <th>Телефон</th>
+                        <th>Статус</th>
+                        <th>Дата</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                    <tr>
+                        <td><strong style="color:#fff;">#{{ order.id }}</strong></td>
+                        <td>
+                            <div style="font-weight:600; color:#fff;">{{ order.injector.name }}</div>
+                            <div style="color:#888; font-size:0.8rem;">{{ order.injector.brand }}</div>
+                        </td>
+                        <td style="color:#fff;">{{ order.quantity }} шт.</td>
+                        <td style="color:var(--primary); font-weight:700;">{{ order.total_price }} сом</td>
+                        <td style="color:#aaa;">{{ order.phone }}</td>
+                        <td>
+                            <span class="status-badge status-{{ order.status }}">
+                                {{ order.get_status_display }}
+                            </span>
+                        </td>
+                        <td style="color:#666; font-size:0.85rem;">{{ order.created_at|date:"d.m.Y H:i" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <div class="icon">🛒</div>
+            <h3>Заказов пока нет</h3>
+            <p>Перейдите в каталог и выберите нужную форсунку</p>
+            <a href="{% url 'injectors' %}" class="btn btn-primary" style="margin-top:20px;">Перейти в каталог</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock %}

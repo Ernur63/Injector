@@ -1,0 +1,88 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Каталог форсунок — InjectorPro{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div class="container">
+        <h1>⚙️ Каталог форсунок</h1>
+        <p>Новые и восстановленные форсунки для любого автомобиля</p>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <!-- FILTER -->
+        <form method="GET" class="filter-bar">
+            <div class="filter-group">
+                <label>Бренд</label>
+                <select name="brand">
+                    <option value="">Все бренды</option>
+                    {% for b in brands %}
+                        <option value="{{ b }}" {% if b == selected_brand %}selected{% endif %}>{{ b }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Состояние</label>
+                <select name="condition">
+                    <option value="">Все</option>
+                    {% for val, label in conditions %}
+                        <option value="{{ val }}" {% if val == selected_condition %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary" style="white-space:nowrap;">🔍 Применить</button>
+            <a href="{% url 'injectors' %}" class="btn btn-outline" style="white-space:nowrap;">✕ Сброс</a>
+        </form>
+
+        {% if injectors %}
+        <div class="grid-3">
+            {% for inj in injectors %}
+            <div class="card">
+                <div class="card-img">
+                    {% if inj.image %}
+                        <img src="{{ inj.image.url }}" alt="{{ inj.name }}">
+                    {% else %}
+                        ⚙️
+                    {% endif %}
+                </div>
+                <div class="card-body">
+                    <span class="badge badge-{{ inj.condition }}">{{ inj.get_condition_display }}</span>
+                    <div class="card-title">{{ inj.name }}</div>
+                    <div style="color:#888; font-size:0.82rem; margin-bottom:8px;">
+                        {{ inj.brand }}
+                        {% if inj.part_number %}<span style="background:rgba(255,255,255,0.05); padding:2px 8px; border-radius:4px; margin-left:4px;">{{ inj.part_number }}</span>{% endif %}
+                    </div>
+                    <p class="card-text">{{ inj.description|truncatechars:90 }}</p>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                        <div class="card-price" style="margin:0;">{{ inj.price }} <span>сом</span></div>
+                        <span style="color:{% if inj.stock > 0 %}#2ecc71{% else %}var(--primary){% endif %}; font-size:0.82rem; font-weight:600;">
+                            {% if inj.stock > 0 %}✓ В наличии ({{ inj.stock }} шт){% else %}✗ Нет в наличии{% endif %}
+                        </span>
+                    </div>
+                    <div style="display:flex; gap:10px;">
+                        <a href="{% url 'injector_detail' inj.pk %}" class="btn btn-outline" style="flex:1; justify-content:center; padding:10px; font-size:0.88rem;">Подробнее</a>
+                        {% if inj.stock > 0 %}
+                            <a href="{% url 'buy_injector' inj.pk %}" class="btn btn-primary" style="flex:1; justify-content:center; padding:10px; font-size:0.88rem;">🛒 Купить</a>
+                        {% else %}
+                            <button class="btn" style="flex:1; justify-content:center; padding:10px; font-size:0.88rem; background:#333; color:#666; cursor:not-allowed;">Нет в наличии</button>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <div class="icon">🔍</div>
+            <h3>Ничего не найдено</h3>
+            <p>Попробуйте изменить параметры фильтра</p>
+            <a href="{% url 'injectors' %}" class="btn btn-primary" style="margin-top:20px;">Сбросить фильтры</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock %}

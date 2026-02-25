@@ -1,0 +1,61 @@
+{% extends 'main/base.html' %}
+
+{% block title %}{{ injector.name }} — InjectorPro{% endblock %}
+
+{% block content %}
+
+<div class="detail-grid">
+    <div>
+        <div class="detail-img">
+            {% if injector.image %}
+                <img src="{{ injector.image.url }}" alt="{{ injector.name }}">
+            {% else %}
+                ⚙️
+            {% endif %}
+        </div>
+        <div style="margin-top:30px;">
+            <h2 style="color:#fff; margin-bottom:16px;">Описание</h2>
+            <p style="color:#aaa; line-height:1.8;">{{ injector.description }}</p>
+        </div>
+    </div>
+
+    <div>
+        <div class="detail-sidebar">
+            <span class="badge badge-{{ injector.condition }}" style="margin-bottom:12px; display:inline-block;">{{ injector.get_condition_display }}</span>
+            <h1 style="font-size:1.5rem; font-weight:800; color:#fff; margin-bottom:8px;">{{ injector.name }}</h1>
+            <p style="color:#888; margin-bottom:4px;">{{ injector.brand }}</p>
+            {% if injector.part_number %}
+                <p style="color:#666; font-size:0.85rem; margin-bottom:20px;">Артикул: {{ injector.part_number }}</p>
+            {% endif %}
+
+            <div style="border-top:1px solid rgba(255,255,255,0.06); padding-top:20px; margin-bottom:20px;">
+                <div class="card-price" style="font-size:2rem;">{{ injector.price }} <span style="font-size:1rem;">сом</span></div>
+                <div style="color:{% if injector.stock > 0 %}#2ecc71{% else %}var(--primary){% endif %}; font-weight:600; font-size:0.9rem;">
+                    {% if injector.stock > 0 %}✓ В наличии — {{ injector.stock }} шт.{% else %}✗ Нет в наличии{% endif %}
+                </div>
+            </div>
+
+            {% if injector.stock > 0 %}
+                <a href="{% url 'buy_injector' injector.pk %}" class="btn btn-primary" style="width:100%; justify-content:center;">🛒 Оформить заказ</a>
+            {% endif %}
+
+            <div style="margin-top:20px; background:rgba(255,255,255,0.03); border-radius:10px; padding:16px;">
+                <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+                    <span>🛡️</span> <span style="color:#aaa; font-size:0.88rem;">Гарантия 6 месяцев</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+                    <span>🚚</span> <span style="color:#aaa; font-size:0.88rem;">Доставка по Бишкеку</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <span>✅</span> <span style="color:#aaa; font-size:0.88rem;">Оригинальное качество</span>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top:16px; text-align:center;">
+            <a href="{% url 'injectors' %}" style="color:#666; text-decoration:none; font-size:0.88rem;">← Вернуться в каталог</a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
